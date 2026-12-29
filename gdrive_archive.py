@@ -149,8 +149,7 @@ def archive_files(service, files):
     """Archive a list of files by moving them to trash.
 
     Iterates through the provided files and moves each one to trash by
-    setting the 'trashed' property to True. Prints each file name as it's
-    being archived.
+    setting the 'trashed' property to True.
 
     Note: Files are moved to trash, not permanently deleted. They can be
     restored from the Google Drive trash within 30 days.
@@ -160,7 +159,6 @@ def archive_files(service, files):
         files: List of file dictionaries with 'id' and 'name' fields.
     """
     for file in files:
-        print(file["name"])
         # Move file to trash (can be restored within 30 days)
         service.files().update(fileId=file["id"], body={"trashed": True}).execute()
 
@@ -172,7 +170,7 @@ def main():
     1. Sets up signal handler for graceful interruption (Ctrl+C)
     2. Authenticates with Google Drive API
     3. Searches for orphaned files
-    4. Displays count of orphaned files found
+    4. Displays count and names of orphaned files found
     5. Waits for user confirmation
     6. Archives (trashes) the orphaned files
     """
@@ -190,6 +188,8 @@ def main():
 
     # Only proceed if orphaned files were found
     if files:
+        for file in files:
+            print(file["name"])
         input("Press Enter to continue...")
         archive_files(service, files)
 
